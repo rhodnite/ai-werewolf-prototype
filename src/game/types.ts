@@ -32,11 +32,26 @@ export type VoteRecord = {
   targetId: PlayerId
 }
 
-export type VoteRoundRecord = {
+export type VoteTallyRecord = {
+  targetId: PlayerId
+  voteCount: number
+}
+
+export type PendingVoteRoundRecord = {
   round: number
   votes: readonly VoteRecord[]
-  revealed: boolean
+  revealed: false
 }
+
+export type RevealedVoteRoundRecord = {
+  round: number
+  votes: readonly VoteRecord[]
+  revealed: true
+  tally: readonly VoteTallyRecord[]
+  eliminatedPlayerId: PlayerId | null
+}
+
+export type VoteRoundRecord = PendingVoteRoundRecord | RevealedVoteRoundRecord
 
 export type AttackActionRecord = {
   id: string
@@ -100,7 +115,10 @@ export type PersonalSeerResult = Pick<
   'round' | 'targetId' | 'result'
 >
 
-export type PublicVoteRound = Pick<VoteRoundRecord, 'round' | 'votes'>
+export type PublicVoteRound = Pick<
+  RevealedVoteRoundRecord,
+  'round' | 'votes' | 'tally' | 'eliminatedPlayerId'
+>
 
 export type PlayerViewBase = {
   gameId: GameId

@@ -123,6 +123,14 @@ describe('getPlayerView', () => {
               targetId: 'ai-player-1',
             },
           ],
+          tally: [
+            { targetId: 'human-player', voteCount: 0 },
+            { targetId: 'ai-player-1', voteCount: 1 },
+            { targetId: 'ai-player-2', voteCount: 0 },
+            { targetId: 'ai-player-3', voteCount: 0 },
+            { targetId: 'ai-player-4', voteCount: 0 },
+          ],
+          eliminatedPlayerId: 'ai-player-1',
         },
         {
           round: 2,
@@ -155,6 +163,14 @@ describe('getPlayerView', () => {
             targetId: 'ai-player-1',
           },
         ],
+        tally: [
+          { targetId: 'human-player', voteCount: 0 },
+          { targetId: 'ai-player-1', voteCount: 1 },
+          { targetId: 'ai-player-2', voteCount: 0 },
+          { targetId: 'ai-player-3', voteCount: 0 },
+          { targetId: 'ai-player-4', voteCount: 0 },
+        ],
+        eliminatedPlayerId: 'ai-player-1',
       },
     ])
 
@@ -189,6 +205,8 @@ describe('getPlayerView', () => {
           round: 1,
           revealed: true,
           votes: [],
+          tally: [],
+          eliminatedPlayerId: null,
         },
       ],
     }

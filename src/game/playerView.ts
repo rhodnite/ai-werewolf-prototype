@@ -4,6 +4,7 @@ import type {
   PlayerView,
   PublicPlayer,
   PublicVoteRound,
+  RevealedVoteRoundRecord,
 } from './types.ts'
 import { getPersonalSeerResults } from './nightActions.ts'
 
@@ -26,8 +27,15 @@ export function getPlayerView(
   )
 
   const voteHistory: PublicVoteRound[] = state.voteHistory
-    .filter((round) => round.revealed)
-    .map(({ round, votes }) => ({ round, votes }))
+    .filter(
+      (round): round is RevealedVoteRoundRecord => round.revealed,
+    )
+    .map(({ round, votes, tally, eliminatedPlayerId }) => ({
+      round,
+      votes,
+      tally,
+      eliminatedPlayerId,
+    }))
 
   const sharedView = {
     gameId: state.gameId,

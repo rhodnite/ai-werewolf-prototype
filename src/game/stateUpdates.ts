@@ -46,6 +46,28 @@ function hasCompleteMeeting(state: ActiveGameState): boolean {
   )
 }
 
+function hasCompleteVoting(state: ActiveGameState): boolean {
+  const voteRounds = state.voteHistory.filter(
+    ({ round }) => round === state.round,
+  )
+  if (voteRounds.length !== 1 || !voteRounds[0].revealed) {
+    return false
+  }
+
+  const livingIds = state.players
+    .filter((player) => player.isAlive)
+    .map((player) => player.id)
+  const voterIds = voteRounds[0].votes.map(({ voterId }) => voterId)
+  const uniqueVoterIds = new Set(voterIds)
+
+  return (
+    livingIds.length > 0 &&
+    voterIds.length === livingIds.length &&
+    uniqueVoterIds.size === voterIds.length &&
+    livingIds.every((id) => uniqueVoterIds.has(id))
+  )
+}
+
 export function eliminatePlayer(
   state: ActiveGameState,
   playerId: PlayerId,
@@ -88,6 +110,15 @@ export function transitionGamePhase(
     !hasCompleteMeeting(state)
   ) {
     throw new Error('Cannot begin voting before every living player has spoken.')
+  }
+  if (
+    state.phase === 'voting' &&
+    nextPhase === 'night' &&
+    !hasCompleteVoting(state)
+  ) {
+    throw new Error(
+      'Cannot begin the next night before every living player has completed voting.',
+    )
   }
 
   return {
