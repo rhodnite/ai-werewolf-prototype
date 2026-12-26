@@ -52,6 +52,11 @@ export type SeerActionRecord = {
 
 export type NightActionRecord = AttackActionRecord | SeerActionRecord
 
+export type DeathAnnouncementRecord = {
+  round: number
+  eliminatedPlayerIds: readonly PlayerId[]
+}
+
 export type GameOutcome = {
   winner: Faction
   reason: 'werewolves-eliminated' | 'parity-reached'
@@ -64,6 +69,7 @@ export type GameStateBase = {
   speechHistory: readonly SpeechRecord[]
   voteHistory: readonly VoteRoundRecord[]
   nightActionHistory: readonly NightActionRecord[]
+  deathAnnouncements: readonly DeathAnnouncementRecord[]
 }
 
 export type ActiveGameState = GameStateBase & {
@@ -99,6 +105,7 @@ export type PlayerViewBase = {
   speechHistory: readonly SpeechRecord[]
   voteHistory: readonly PublicVoteRound[]
   personalSeerResults: readonly PersonalSeerResult[]
+  deathAnnouncements: readonly DeathAnnouncementRecord[]
 }
 
 export type InProgressPlayerView = PlayerViewBase & {

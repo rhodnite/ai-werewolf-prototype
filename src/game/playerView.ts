@@ -4,8 +4,8 @@ import type {
   PlayerView,
   PublicPlayer,
   PublicVoteRound,
-  SeerActionRecord,
 } from './types.ts'
+import { getPersonalSeerResults } from './nightActions.ts'
 
 export function getPlayerView(
   state: GameState,
@@ -37,12 +37,8 @@ export function getPlayerView(
     myPlayer,
     speechHistory: state.speechHistory,
     voteHistory,
-    personalSeerResults: state.nightActionHistory
-      .filter(
-        (action): action is SeerActionRecord =>
-          action.kind === 'seer' && action.actorId === viewerId,
-      )
-      .map(({ round, targetId, result }) => ({ round, targetId, result })),
+    personalSeerResults: getPersonalSeerResults(state, viewerId),
+    deathAnnouncements: state.deathAnnouncements,
   }
 
   if (state.phase === 'finished') {

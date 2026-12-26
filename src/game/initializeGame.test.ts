@@ -50,6 +50,7 @@ describe('createInitialGame', () => {
     assert.deepEqual(state.speechHistory, [])
     assert.deepEqual(state.voteHistory, [])
     assert.deepEqual(state.nightActionHistory, [])
+    assert.deepEqual(state.deathAnnouncements, [])
     assert.equal(state.outcome, null)
   })
 

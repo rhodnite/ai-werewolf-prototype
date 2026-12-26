@@ -60,6 +60,7 @@ export function createInitialGame(
     speechHistory: [],
     voteHistory: [],
     nightActionHistory: [],
+    deathAnnouncements: [],
     outcome: null,
   }
 }
