@@ -1,0 +1,122 @@
+export type GameId = string
+export type PlayerId = string
+
+export type Role = 'villager' | 'werewolf' | 'seer'
+export type PlayerKind = 'human' | 'ai'
+export type GamePhase = 'night' | 'morning' | 'meeting' | 'voting' | 'finished'
+export type Faction = 'villagers' | 'werewolves'
+
+export type Player = {
+  id: PlayerId
+  displayName: string
+  kind: PlayerKind
+  role: Role
+  isAlive: boolean
+}
+
+export type SpeechRecord = {
+  id: string
+  round: number
+  speakerId: PlayerId
+  text: string
+}
+
+export type VoteRecord = {
+  id: string
+  voterId: PlayerId
+  targetId: PlayerId
+}
+
+export type VoteRoundRecord = {
+  round: number
+  votes: readonly VoteRecord[]
+  revealed: boolean
+}
+
+export type AttackActionRecord = {
+  id: string
+  kind: 'attack'
+  round: number
+  actorId: PlayerId
+  targetId: PlayerId
+}
+
+export type SeerActionRecord = {
+  id: string
+  kind: 'seer'
+  round: number
+  actorId: PlayerId
+  targetId: PlayerId
+  result: 'werewolf' | 'not-werewolf'
+}
+
+export type NightActionRecord = AttackActionRecord | SeerActionRecord
+
+export type GameOutcome = {
+  winner: Faction
+  reason: 'werewolves-eliminated' | 'parity-reached'
+}
+
+export type GameStateBase = {
+  gameId: GameId
+  round: number
+  players: readonly Player[]
+  speechHistory: readonly SpeechRecord[]
+  voteHistory: readonly VoteRoundRecord[]
+  nightActionHistory: readonly NightActionRecord[]
+}
+
+export type ActiveGameState = GameStateBase & {
+  phase: Exclude<GamePhase, 'finished'>
+  outcome: null
+}
+
+export type FinishedGameState = GameStateBase & {
+  phase: 'finished'
+  outcome: GameOutcome
+}
+
+export type GameState = ActiveGameState | FinishedGameState
+
+export type PublicPlayer = Pick<
+  Player,
+  'id' | 'displayName' | 'kind' | 'isAlive'
+>
+
+export type PersonalSeerResult = Pick<
+  SeerActionRecord,
+  'round' | 'targetId' | 'result'
+>
+
+export type PublicVoteRound = Pick<VoteRoundRecord, 'round' | 'votes'>
+
+export type PlayerViewBase = {
+  gameId: GameId
+  phase: GamePhase
+  round: number
+  players: readonly PublicPlayer[]
+  myPlayer: Player
+  speechHistory: readonly SpeechRecord[]
+  voteHistory: readonly PublicVoteRound[]
+  personalSeerResults: readonly PersonalSeerResult[]
+}
+
+export type InProgressPlayerView = PlayerViewBase & {
+  status: 'in-progress'
+  phase: Exclude<GamePhase, 'finished'>
+  outcome: null
+  finalReveal?: never
+}
+
+export type FinishedPlayerView = PlayerViewBase & {
+  status: 'finished'
+  phase: 'finished'
+  outcome: GameOutcome
+  finalReveal: {
+    players: readonly Player[]
+    nightActionHistory: readonly NightActionRecord[]
+    voteHistory: readonly VoteRoundRecord[]
+  }
+}
+
+export type PlayerView = InProgressPlayerView | FinishedPlayerView

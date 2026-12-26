@@ -1,27 +1,18 @@
 import './HomePage.css'
 
+type HomePageProps = {
+  onStart: () => void
+}
+
 const roles = [
   { name: '村人', count: '03', icon: '村' },
   { name: '人狼', count: '01', icon: '狼' },
   { name: '占い師', count: '01', icon: '占' },
 ]
 
-export function HomePage() {
+export function HomePage({ onStart }: HomePageProps) {
   return (
-    <main className="home-page">
-      <header className="site-header">
-        <a className="brand" href="/" aria-label="人狼ゲーム トップ">
-          <span className="brand-mark" aria-hidden="true">
-            月
-          </span>
-          <span>人狼ゲーム</span>
-        </a>
-        <span className="project-status">
-          <span className="status-indicator" aria-hidden="true" />
-          Prototype
-        </span>
-      </header>
-
+    <div className="home-page">
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
           <p className="eyebrow">ONE HUMAN · FOUR AI</p>
@@ -35,12 +26,11 @@ export function HomePage() {
             <br className="desktop-break" />
             会話と推理を重ね、村に潜む人狼を見つけましょう。
           </p>
-          <button className="start-button" type="button" disabled>
+          <button className="start-button" type="button" onClick={onStart}>
             ゲーム開始
-            <span className="button-note">準備中</span>
           </button>
           <p className="availability-note">
-            ゲーム進行機能は現在開発中です。
+            開始後は画面確認用の仮役職が表示されます。
           </p>
         </div>
 
@@ -71,11 +61,6 @@ export function HomePage() {
           </div>
         </aside>
       </section>
-
-      <footer className="site-footer">
-        <span>人狼ゲーム プロトタイプ</span>
-        <span>昼と夜の物語が、まもなく始まります。</span>
-      </footer>
-    </main>
+    </div>
   )
 }

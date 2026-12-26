@@ -1,0 +1,131 @@
+.role-confirmation-page {
+  width: 100%;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 56px 0;
+}
+
+.role-confirmation-card {
+  width: min(560px, 100%);
+  padding: clamp(24px, 5vw, 44px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background:
+    linear-gradient(145deg, rgb(255 255 255 / 3%), transparent 58%),
+    var(--surface);
+  box-shadow: 0 28px 80px rgb(0 0 0 / 20%);
+}
+
+.role-confirmation-card h1 {
+  margin: 14px 0 12px;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(30px, 6vw, 42px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.role-introduction {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.role-preview {
+  margin-top: 32px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-raised);
+}
+
+.role-preview-label {
+  color: var(--text-muted);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.role-preview strong {
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.role-disclaimer {
+  margin: 14px 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.role-actions {
+  margin-top: 30px;
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+.role-next-button,
+.role-back-button {
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.role-next-button {
+  min-width: 180px;
+  border: 1px solid var(--accent-muted);
+  background: var(--accent);
+  color: #17130e;
+}
+
+.role-next-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
+}
+
+.role-next-note {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.role-back-button {
+  margin-top: 8px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.role-back-button:hover {
+  border-color: var(--accent-muted);
+  color: var(--text-primary);
+}
+
+@media (max-width: 480px) {
+  .role-confirmation-page {
+    padding: 32px 0;
+  }
+
+  .role-preview {
+    padding: 20px;
+  }
+
+  .role-actions {
+    justify-items: stretch;
+  }
+
+  .role-next-button,
+  .role-back-button {
+    width: 100%;
+  }
+}
