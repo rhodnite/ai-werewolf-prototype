@@ -21,6 +21,11 @@ export type SpeechRecord = {
   text: string
 }
 
+export type MeetingOrderRecord = {
+  round: number
+  speakerIds: readonly PlayerId[]
+}
+
 export type VoteRecord = {
   id: string
   voterId: PlayerId
@@ -66,6 +71,7 @@ export type GameStateBase = {
   gameId: GameId
   round: number
   players: readonly Player[]
+  meetingOrderHistory: readonly MeetingOrderRecord[]
   speechHistory: readonly SpeechRecord[]
   voteHistory: readonly VoteRoundRecord[]
   nightActionHistory: readonly NightActionRecord[]
@@ -101,6 +107,7 @@ export type PlayerViewBase = {
   phase: GamePhase
   round: number
   players: readonly PublicPlayer[]
+  meetingOrderHistory: readonly MeetingOrderRecord[]
   myPlayer: Player
   speechHistory: readonly SpeechRecord[]
   voteHistory: readonly PublicVoteRound[]

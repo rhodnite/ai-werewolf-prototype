@@ -14,6 +14,38 @@ const NEXT_PHASE: Record<ActivePhase, ActivePhase> = {
   voting: 'night',
 }
 
+function hasCompleteMeeting(state: ActiveGameState): boolean {
+  const orders = state.meetingOrderHistory.filter(
+    ({ round }) => round === state.round,
+  )
+  if (orders.length !== 1) {
+    return false
+  }
+
+  const speakerIds = orders[0].speakerIds
+  const livingIds = state.players
+    .filter((player) => player.isAlive)
+    .map((player) => player.id)
+  if (
+    livingIds.length === 0 ||
+    speakerIds.length !== livingIds.length ||
+    new Set(speakerIds).size !== speakerIds.length ||
+    livingIds.some((id) => !speakerIds.includes(id))
+  ) {
+    return false
+  }
+
+  const speeches = state.speechHistory.filter(
+    ({ round }) => round === state.round,
+  )
+  return (
+    speeches.length === speakerIds.length &&
+    speeches.every(
+      ({ speakerId }, index) => speakerIds[index] === speakerId,
+    )
+  )
+}
+
 export function eliminatePlayer(
   state: ActiveGameState,
   playerId: PlayerId,
@@ -49,6 +81,13 @@ export function transitionGamePhase(
     throw new Error(
       `Invalid game phase transition: ${state.phase} -> ${nextPhase}.`,
     )
+  }
+  if (
+    state.phase === 'meeting' &&
+    nextPhase === 'voting' &&
+    !hasCompleteMeeting(state)
+  ) {
+    throw new Error('Cannot begin voting before every living player has spoken.')
   }
 
   return {

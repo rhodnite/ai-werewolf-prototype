@@ -34,6 +34,7 @@ export function getPlayerView(
     phase: state.phase,
     round: state.round,
     players,
+    meetingOrderHistory: state.meetingOrderHistory,
     myPlayer,
     speechHistory: state.speechHistory,
     voteHistory,

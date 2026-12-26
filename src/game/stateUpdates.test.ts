@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import { createInitialGame } from './initializeGame.ts'
+import { determineMeetingOrder, recordMeetingSpeech } from './meeting.ts'
 import { eliminatePlayer, transitionGamePhase } from './stateUpdates.ts'
 import type { FinishedGameState } from './types.ts'
 
@@ -57,7 +58,12 @@ describe('transitionGamePhase', () => {
     const initialState = createTestGame()
     const morning = transitionGamePhase(initialState, 'morning')
     const meeting = transitionGamePhase(morning, 'meeting')
-    const voting = transitionGamePhase(meeting, 'voting')
+    const orderedMeeting = determineMeetingOrder(meeting, () => 0)
+    const completedMeeting = orderedMeeting.meetingOrderHistory[0].speakerIds.reduce(
+      (state, speakerId) => recordMeetingSpeech(state, speakerId, 'test speech'),
+      orderedMeeting,
+    )
+    const voting = transitionGamePhase(completedMeeting, 'voting')
     const nextNight = transitionGamePhase(voting, 'night')
 
     assert.deepEqual(

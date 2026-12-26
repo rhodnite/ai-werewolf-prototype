@@ -57,6 +57,7 @@ export function createInitialGame(
     phase: 'night',
     round: 1,
     players,
+    meetingOrderHistory: [],
     speechHistory: [],
     voteHistory: [],
     nightActionHistory: [],

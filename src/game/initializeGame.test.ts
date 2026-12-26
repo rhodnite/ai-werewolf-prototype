@@ -47,6 +47,7 @@ describe('createInitialGame', () => {
     assert.equal(state.phase, 'night')
     assert.equal(state.round, 1)
     assert.ok(state.players.every(({ isAlive }) => isAlive))
+    assert.deepEqual(state.meetingOrderHistory, [])
     assert.deepEqual(state.speechHistory, [])
     assert.deepEqual(state.voteHistory, [])
     assert.deepEqual(state.nightActionHistory, [])
