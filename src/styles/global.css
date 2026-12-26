@@ -1,0 +1,51 @@
+:root {
+  font-family:
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  color: #eee9df;
+  background: #10131c;
+
+  --font-display:
+    "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  --text-primary: #eee9df;
+  --text-secondary: #b6b2aa;
+  --text-muted: #777b83;
+  --accent: #d6ae73;
+  --accent-muted: rgb(214 174 115 / 42%);
+  --line: rgb(238 233 223 / 12%);
+  --line-soft: rgb(238 233 223 / 8%);
+  --surface: #171b25;
+  --surface-raised: #202530;
+
+  font-optical-sizing: auto;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+::selection {
+  color: #17130e;
+  background: var(--accent);
+}
